@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Saveurs du Bénin</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f8f8;
+
+
+        }
+
+        header {
+            background: #7a3e2d;
+            color: white;
+
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        nav ul li {
+            display: inline-block;
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            color: #ffd700;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        main {
+            margin: 20px auto;
+            max-width: 1100px;
+            padding: 12px;
+        }
+
+        section h2 {
+            color: #7a3e2d;
+            margin-bottom: 8px;
+        }
+
+        .menu-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .carte {
+            flex: 1 1 220px;
+            border-radius: 8px;
+            padding: 18px;
+            box-shadow: 0 2px 8px #4d4c4c;
+            margin-bottom: 14px;
+            color: #333;
+            transition: transform 0.2s;
+        }
+
+        /* couleurs différentes pour chaque  */
+        .salade {
+            background: #d7ffd8;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .soupe {
+            background: #f1d5a5;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .charcuterie {
+            background: #f1d0d0;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .riz {
+            background: #c4e6f2;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .poulet {
+            background: #fff6e3;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .attiéké {
+            background: #e3e3fd;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .chawarma {
+            background: #ffe5ec;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .omelette {
+            background: #e2ffd8;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .spaghetti {
+            background: #ffe8d3;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .igname {
+            background: #f3e2fd;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .burger {
+            background: #ffe8d1;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .fondant {
+            background: #ffe3fa;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .fruits {
+            background: #e3ffe7;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .degue {
+            background: #e0fbfc;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .ananas {
+            background: #fff5e3;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .coca {
+            background: #fee2e2;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .sprite {
+            background: #e7ffe9;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .beninoise {
+            background: #e3f7ff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .beaufort {
+            background: #f2e3ff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .pils {
+            background: #fffbe3;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .cocktail {
+            background: #e3fff7;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .pamplemousse {
+            background: #fff0e3;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .jus {
+            background: #e3fff8;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .eau {
+            background: #e3e9ff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        
+        @keyframes shake {
+            0% {
+                transform: translateX(0px);
+            }
+
+            20% {
+                transform: translateX(-4px);
+            }
+
+            40% {
+                transform: translateX(4px);
+            }
+
+            60% {
+                transform: translateX(-4px);
+            }
+
+            80% {
+                transform: translateX(4px);
+            }
+
+            100% {
+                transform: translateX(0px);
+            }
+        }
+
+        .carte:hover,
+        .actions-btn:hover {
+            animation: shake 0.5s;
+        }
+
+
+        
+        .actions-fixed {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px 20px 20px;
+            z-index: 100;
+            background: transparent;
+        }
+
+        .actions-btn {
+            background: #7a3e2d;
+            color: white;
+            padding: 14px 36px;
+            border: none;
+            border-radius: 7px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 2px 2px 7px #aaa;
+            font-weight: bold;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .actions-btn:hover {
+            background: #ffd700;
+            color: #7a3e2d;
+        }
+
+        
+        @media (max-width: 650px) {
+            .menu-grid {
+                flex-direction: column;
+            }
+
+            .actions-fixed {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 18px;
+            }
+
+            .actions-btn {
+                width: 100%;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="Projet1.css">
+</head>
+
+<body>
+    
+    <header>
+        <div class="logo">Saveurs du Bénin</div>
+        <nav>
+            <ul>
+                <li><a href="#entrees">Entrées</a></li>
+                <li><a href="#plats">Plats</a></li>
+                <li><a href="#desserts">Desserts</a></li>
+                <li><a href="#boissons">Boissons</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        
+        <section class="hero">
+            <h1>Bienvenue aux Saveurs du Bénin</h1>
+            <p>Découvrez nos plats traditionnels et modernes préparés avec passion.</p>
+        </section>
+
+
+        <section id="entrees">
+            <h2>Entrées</h2>
+            <div class="menu-grid">
+                <div class=" salade ">
+                    <h3>Salades fraîches</h3>
+                    <p>Laitue, tomates, concombres.</p>
+                </div>
+                <div class=" soupe ">
+                    <h3>Soupe du jour</h3>
+                    <p>Préparée maison avec des légumes frais.</p>
+                </div>
+                <div class=" charcuterie ">
+                    <h3>Assiette de charcuterie</h3>
+                    <p>Jambon, saucisson, cornichons.</p>
+                </div>
+            </div>
+        </section>
+
+       
+        <section id="plats">
+            <h2>Plats</h2>
+            <div class="menu-grid">
+                <div class=" riz">
+                    <h3>Riz au gras et poulet</h3>
+                    <p>Riz parfumé servi avec poulet en sauce.</p>
+                </div>
+                <div class=" poulet">
+                    <h3>Poulet rôti aux herbes</h3>
+                    <p>Accompagné de légumes grillés.</p>
+                </div>
+                <div class=" attiéké">
+                    <h3>Attiéké</h3>
+                    <p>Avec alloko, poisson ou viande selon préférence.</p>
+                </div>
+                <div class=" chawarma">
+                    <h3>Chawarma</h3>
+                    <p>Pain libanais, viande, légumes, frites.</p>
+                </div>
+                <div class=" omelette">
+                    <h3>Omelette</h3>
+                    <p>Avec frites ou alloko.</p>
+                </div>
+                <div class=" spaghetti">
+                    <h3>Spaghetti</h3>
+                    <p>Avec œufs, saucisse ou viande.</p>
+                </div>
+                <div class=" igname">
+                    <h3>Igname pilée</h3>
+                    <p>Sauce arachide + accompagnement.</p>
+                </div>
+                <div class=" burger">
+                    <h3>Burger maison</h3>
+                    <p>Steak, fromage, tomates, frites.</p>
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="desserts">
+            <h2>Desserts</h2>
+            <div class="menu-grid">
+                <div class=" fondant">
+                    <h3>Fondant au chocolat</h3>
+                    <p>Cœur coulant au chocolat noir.</p>
+                </div>
+                <div class=" fruits">
+                    <h3>Salade de fruits frais</h3>
+                    <p>Fruits de saison.</p>
+                </div>
+                <div class=" degue">
+                    <h3>Dégué</h3>
+                    <p>Couscous de mil sucré au lait caillé.</p>
+                </div>
+                <div class=" ananas">
+                    <h3>Compote d’ananas</h3>
+                    <p>Ananas fondant aux épices.</p>
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="boissons">
+            <h2>Boissons</h2>
+            <div class="menu-grid">
+                <div class=" coca">
+                    <h3>Coca-Cola</h3>
+                </div>
+                <div class=" sprite">
+                    <h3>Sprite</h3>
+                </div>
+                <div class=" beninoise">
+                    <h3>Béninoise</h3>
+                </div>
+                <div class=" beaufort">
+                    <h3>Beaufort</h3>
+                </div>
+                <div class=" pils">
+                    <h3>Pils</h3>
+                </div>
+                <div class=" cocktail">
+                    <h3>Cocktail maison</h3>
+                </div>
+                <div class=" pamplemousse">
+                    <h3>Pamplemousse</h3>
+                </div>
+                <div class=" jus">
+                    <h3>Jus de fruits</h3>
+                </div>
+                <div class=" eau">
+                    <h3>Eau minérale</h3>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    
+    <div class="actions-fixed">
+        <form action="P1.html" method="POST" style="flex:1;text-align:left;">
+            <input type="submit" class="actions-btn" value="📅 Réservez une table">
+        </form>
+        <form action="P4.html" method="POST" style="flex:1;text-align:right;">
+            <input type="submit" class="actions-btn" value="🍽 Passer une commande">
+        </form>
+    </div>
+
+    
+    <footer>
+        <p>📍 Adresse : B.P 1002 Abomey-Calavi</p>
+        <p>⏰ Horaires : Lundi–Vendredi 09h–00h | Samedi–Dimanche 09h–17h</p>
+        <p>☎ Contacts : 01 48 58 08 39 / 01 40 42 28 63</p>
+        <p>Email : <a href="mailto:saveursbenin@gmail.com" style="color:#ffd700;">saveursbenin@gmail.com</a></p>
+        <p>&copy; 2025 Saveurs du Bénin – Tous droits réservés</p>
+    </footer>
+</body>
+
+</html>
